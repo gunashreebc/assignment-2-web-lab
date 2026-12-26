@@ -31,7 +31,6 @@ if ($isPost) {
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="navbar"><div class="container"><div class="nav-brand">Online Application Portal</div></div></header>
   <main>
     <div class="container">
       <div class="card">
@@ -71,6 +70,5 @@ if ($isPost) {
     </div>
     <h3 class="student-info">Gunashree B.C<br>4YG24CS049</h3>
   </main>
-  <footer class="footer"><div class="container"><p>&copy; 2026 Gunashree B.C. All rights reserved.</p></div></footer>
 </body>
 </html>
