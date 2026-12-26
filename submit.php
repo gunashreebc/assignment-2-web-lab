@@ -18,7 +18,6 @@ if ($isPost) {
   if ($gender === '') $errors[] = 'Gender is required.';
   if (strlen($address) < 5) $errors[] = 'Residential address is required.';
   $formattedDob = $dob ? date('d-m-Y', strtotime($dob)) : '';
-  $appId = 'APP-' . date('Y') . '-' . strtoupper(substr(md5(uniqid('', true)), 0, 5));
   $submittedAt = date('d M Y, h:i A');
 }
 ?>
@@ -37,21 +36,17 @@ if ($isPost) {
         <?php if (!$isPost): ?>
           <h1 class="card-title">No Application Submitted</h1>
           <p class="card-subtitle">Please fill out and submit the registration form first.</p>
-          <div class="button-row no-print"><a href="index.html" class="btn">Go to Registration Form</a></div>
+          <div class="button-row"><a href="index.html" class="btn">Go to Registration Form</a></div>
         <?php elseif (!empty($errors)): ?>
           <h1 class="card-title">Submission Incomplete</h1>
           <p class="card-subtitle">Please correct the following errors and try again.</p>
           <div class="alert alert-error">
             <ul style="padding-left:18px;"><?php foreach ($errors as $error): ?><li><?php echo $error; ?></li><?php endforeach; ?></ul>
           </div>
-          <div class="button-row no-print"><a href="index.html" class="btn">Back to Form</a></div>
+          <div class="button-row"><a href="index.html" class="btn">Back to Form</a></div>
         <?php else: ?>
           <h1 class="card-title">Application Submitted Successfully</h1>
-          <p class="card-subtitle">Below is your formatted registration summary.</p>
-          <div class="alert alert-success">
-            <span>Your online registration has been received.</span>
-            <span class="app-id">Ref ID: <?php echo $appId; ?></span>
-          </div>
+          <div class="alert alert-success">Your online registration has been received.</div>
           <p class="meta-note">Submitted on: <?php echo $submittedAt; ?></p>
           <table class="summary-table">
             <tr><th>Full Name</th><td><?php echo $fullname; ?></td></tr>
@@ -61,8 +56,7 @@ if ($isPost) {
             <tr><th>Gender</th><td><?php echo $gender; ?></td></tr>
             <tr><th>Address</th><td><?php echo nl2br($address); ?></td></tr>
           </table>
-          <div class="button-row no-print">
-            <button type="button" class="btn" onclick="window.print()">Print Application</button>
+          <div class="button-row">
             <a href="index.html" class="btn btn-outline">Submit Another Response</a>
           </div>
         <?php endif; ?>
