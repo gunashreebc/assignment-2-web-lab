@@ -131,6 +131,10 @@ if ($isPost) {
                 <?php endif; ?>
             </div>
         </div>
+        <h3 class="student-info">
+            Gunashree B.C<br>
+            4YG24CS049
+        </h3>
     </main>
 
     <footer class="footer">
