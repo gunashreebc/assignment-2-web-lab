@@ -1,94 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Registration Form</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-    <header class="navbar">
-        <div class="container">
-            <div class="nav-brand">Online Application Portal</div>
-        </div>
-    </header>
-
-    <main>
-        <div class="container">
-            <div class="card">
-                <h1 class="card-title">Student Registration Form</h1>
-                <p class="card-subtitle">Fill in your details below and submit to view your formatted application summary.</p>
-
-                <div id="formAlert" class="alert alert-error" style="display: none;"></div>
-
-                <form id="registrationForm" action="submit.php" method="POST" novalidate>
-                    <div class="form-group">
-                        <label for="fullname">Full Name <span class="required">*</span></label>
-                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name">
-                        <small class="error-msg" id="err-fullname"></small>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email Address <span class="required">*</span></label>
-                        <input type="email" id="email" name="email" placeholder="example@gmail.com">
-                        <small class="error-msg" id="err-email"></small>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="dob">Date of Birth <span class="required">*</span></label>
-                        <input type="date" id="dob" name="dob">
-                        <small class="error-msg" id="err-dob"></small>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="course">Course / Branch <span class="required">*</span></label>
-                        <select id="course" name="course">
-                            <option value="">-- Select Branch --</option>
-                            <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
-                            <option value="Information Science & Engineering">Information Science &amp; Engineering</option>
-                            <option value="Electronics & Communication">Electronics &amp; Communication</option>
-                            <option value="Mechanical Engineering">Mechanical Engineering</option>
-                            <option value="Civil Engineering">Civil Engineering</option>
-                        </select>
-                        <small class="error-msg" id="err-course"></small>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Gender <span class="required">*</span></label>
-                        <div class="inline-options">
-                            <label class="option-item"><input type="radio" name="gender" value="Female"> Female</label>
-                            <label class="option-item"><input type="radio" name="gender" value="Male"> Male</label>
-                            <label class="option-item"><input type="radio" name="gender" value="Other"> Other</label>
-                        </div>
-                        <small class="error-msg" id="err-gender"></small>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="address">Address <span class="required">*</span></label>
-                        <textarea id="address" name="address" rows="2" placeholder="Enter your residential address"></textarea>
-                        <small class="error-msg" id="err-address"></small>
-                    </div>
-
-                    <div class="button-row">
-                        <button type="submit" class="btn">Submit Application</button>
-                        <button type="reset" id="resetBtn" class="btn btn-outline">Reset</button>
-                    </div>
-                </form>
+  <header class="navbar"><div class="container"><div class="nav-brand">Online Application Portal</div></div></header>
+  <main>
+    <div class="container">
+      <div class="card">
+        <h1 class="card-title">Student Registration Form</h1>
+        <p class="card-subtitle">Fill in your details below and submit to view your formatted application summary.</p>
+        <div id="formAlert" class="alert alert-error" style="display:none;"></div>
+        <form id="registrationForm" action="submit.php" method="POST" novalidate>
+          <div class="form-group">
+            <label for="fullname">Full Name <span class="required">*</span></label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name">
+            <small class="error-msg" id="err-fullname"></small>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com">
+            <small class="error-msg" id="err-email"></small>
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth <span class="required">*</span></label>
+            <input type="date" id="dob" name="dob">
+            <small class="error-msg" id="err-dob"></small>
+          </div>
+          <div class="form-group">
+            <label for="course">Course / Branch <span class="required">*</span></label>
+            <select id="course" name="course">
+              <option value="">-- Select Branch --</option>
+              <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+              <option value="Information Science & Engineering">Information Science &amp; Engineering</option>
+              <option value="Electronics & Communication">Electronics &amp; Communication</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Civil Engineering">Civil Engineering</option>
+            </select>
+            <small class="error-msg" id="err-course"></small>
+          </div>
+          <div class="form-group">
+            <label>Gender <span class="required">*</span></label>
+            <div class="inline-options">
+              <label class="option-item"><input type="radio" name="gender" value="Female"> Female</label>
+              <label class="option-item"><input type="radio" name="gender" value="Male"> Male</label>
+              <label class="option-item"><input type="radio" name="gender" value="Other"> Other</label>
             </div>
-        </div>
-        <h3 class="student-info">
-            Gunashree B.C<br>
-            4YG24CS049
-        </h3>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Gunashree B.C. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+            <small class="error-msg" id="err-gender"></small>
+          </div>
+          <div class="form-group">
+            <label for="address">Address <span class="required">*</span></label>
+            <textarea id="address" name="address" rows="2" placeholder="Enter your residential address"></textarea>
+            <small class="error-msg" id="err-address"></small>
+          </div>
+          <div class="button-row">
+            <button type="submit" class="btn">Submit Application</button>
+            <button type="reset" id="resetBtn" class="btn btn-outline">Reset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <h3 class="student-info">Gunashree B.C<br>4YG24CS049</h3>
+  </main>
+  <footer class="footer"><div class="container"><p>&copy; 2026 Gunashree B.C. All rights reserved.</p></div></footer>
+  <script src="script.js"></script>
 </body>
 </html>
